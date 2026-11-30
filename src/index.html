@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="description" content="ClickRush — test your speed. Beat your best. Challenge the world." />
+  <title>ClickRush — Test your speed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ClickRush home"><span class="brand-mark">C</span><span>CLICK<span class="accent">RUSH</span></span></a>
+    <nav><a class="nav-active" href="#play">Play</a><a href="#multiplayer">Live matches</a><a href="#leaderboard">Leaderboard</a><a href="#how">How it works</a></nav>
+    <div class="top-actions"><span class="guest-pill"><i></i> GUEST MODE</span><button class="sign-in" id="signInBtn">Sign in <span>↗</span></button><button class="menu-btn" aria-label="Open menu">☰</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE GLOBAL CLICKING ARENA</div>
+        <h1>YOUR SPEED.<br><span class="outline">YOUR</span> <span class="accent">RECORD.</span></h1>
+        <p class="hero-sub">Every millisecond counts. Warm up, find your rhythm, and push your limits. How fast can you really go?</p>
+        <div class="hero-meta"><span><b class="meta-dot green"></b> PRACTICE IS LIVE</span><span class="meta-divider"></span><span>NO DOWNLOAD REQUIRED</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="target"><div class="target-inner"><span>CLICK</span><b>↗</b></div></div><div class="speed speed-a">+12.8 CPS</div><div class="speed speed-b">FASTER / STRONGER</div><div class="art-cross cross-a">+</div><div class="art-cross cross-b">+</div></div>
+    </section>
+
+    <section class="game-layout" id="play">
+      <div class="game-main panel">
+        <div class="panel-heading"><div><span class="section-kicker">01 / PRACTICE ARENA</span><h2>Find your <span class="accent">pace.</span></h2></div><div class="practice-tag"><span></span> SOLO PRACTICE</div></div>
+        <div class="duration-row"><span class="control-label">ROUND DURATION</span><div class="duration-options" role="group" aria-label="Round duration">
+          <button data-duration="5">5<span>s</span></button><button class="selected" data-duration="10">10<span>s</span></button><button data-duration="15">15<span>s</span></button><button data-duration="30">30<span>s</span></button><button data-duration="60">60<span>s</span></button>
+        </div></div>
+        <div class="stats-row"><div class="stat"><span>CLICKS</span><strong id="clickCount">000</strong></div><div class="stat"><span>TIME LEFT</span><strong id="timeLeft">10.0<span class="stat-unit">s</span></strong></div><div class="stat"><span>LIVE CPS</span><strong id="liveCps">0.0</strong></div></div>
+        <button class="click-zone" id="clickZone" aria-label="Click here to play"><span class="zone-grid"></span><span class="zone-content"><span class="zone-icon">↗</span><strong id="zoneTitle">TAP TO START</strong><small id="zoneHint">CLICK · TAP · SPACE</small></span><span class="zone-corner corner-tl"></span><span class="zone-corner corner-br"></span><span class="zone-flash" id="zoneFlash"></span></button>
+        <div class="game-footer"><div class="input-hint"><span class="keycap">SPACE</span> or click anywhere in the arena</div><button class="reset-btn" id="resetBtn">↺ <span>Reset round</span></button></div>
+        <div class="result-strip" id="resultStrip" aria-live="polite"><div><span class="result-label">ROUND RESULT</span><strong id="resultScore">—</strong><small id="resultCps">Complete a round to see your score</small></div><div class="result-best"><span>PERSONAL BEST</span><strong id="personalBest">—</strong></div><button id="playAgain" class="again-btn">PLAY AGAIN ↗</button></div>
+      </div>
+      <aside class="side-column">
+        <div class="side-card best-card"><div class="side-card-top"><span class="section-kicker">YOUR BEST</span><span class="trophy">✳</span></div><strong id="bestDisplay">—<small> CPS</small></strong><p>Your personal record across practice rounds.</p><div class="best-track"><span id="bestTrack"></span></div><div class="best-foot"><span>PERSONAL RECORD</span><span id="bestClicks">NO RECORD YET</span></div></div>
+        <div class="side-card tips-card" id="how"><span class="section-kicker">QUICK TIP / 01</span><h3>Find your<br><span class="accent">rhythm.</span></h3><p>Consistency beats frantic clicking. Relax your hand, find a steady pace, and build from there.</p><div class="tip-bottom"><span>TRAIN SMARTER</span><span>↗</span></div></div>
+      </aside>
+    </section>
+
+
+    <section class="account-section" id="account">
+      <div class="leader-head"><div><span class="section-kicker">ACCOUNT / PLAYER IDENTITY</span><h2>Your game. <span class="accent">Your record.</span></h2></div><div class="leader-note">PERSISTENT PLAYER PROFILE</div></div>
+      <div class="account-panel panel">
+        <div class="account-intro"><h3 id="accountTitle">Create your ClickRush account</h3><p id="accountMessage">Save your player identity and access your competition history across sessions.</p></div>
+        <form id="authForm" class="auth-form">
+          <label for="authName">DISPLAY NAME</label><input id="authName" name="name" maxlength="18" placeholder="Your player name">
+          <label for="authEmail">EMAIL</label><input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="authPassword">PASSWORD</label><input id="authPassword" name="password" type="password" minlength="10" autocomplete="current-password" required placeholder="At least 10 characters">
+          <div class="auth-actions"><button type="submit" id="authSubmit" class="multi-join">CREATE ACCOUNT ↗</button><button type="button" id="authToggle" class="multi-leave">I ALREADY HAVE AN ACCOUNT</button></div>
+          <p id="authFeedback" class="auth-feedback" aria-live="polite"></p>
+        </form>
+        <div id="profileSummary" class="profile-summary" hidden></div>
+      </div>
+    </section>
+    <section class="multiplayer-section" id="multiplayer">
+      <div class="leader-head"><div><span class="section-kicker">03 / LIVE COMPETITION</span><h2>Play the <span class="accent">field.</span></h2></div><div class="leader-note"><span class="note-dot"></span> UP TO 16 PLAYERS · LIVE STANDINGS</div></div>
+      <div class="multi-layout">
+        <div class="multi-main panel">
+          <div class="multi-toolbar"><div><span class="section-kicker">QUICK MATCH</span><h3>Race in real time.</h3></div><div class="multi-status" id="multiStatus"><i></i><span>CONNECTING</span></div></div>
+          <div class="multi-controls"><label for="playerName">PLAYER NAME</label><input id="playerName" maxlength="18" value="Guest" autocomplete="nickname"><label for="liveDuration">ROUND</label><select id="liveDuration"><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option></select><button id="joinMatch" class="multi-join" disabled>FIND A MATCH ↗</button><button id="leaveMatch" class="multi-leave" hidden>LEAVE QUEUE</button><div class="room-controls"><button id="createRoom" class="multi-leave" disabled>CREATE PRIVATE ROOM</button><div class="room-join-row"><input id="roomCode" maxlength="6" placeholder="ROOM CODE" aria-label="Room code"><button id="joinRoom" class="multi-leave" disabled>JOIN ROOM</button></div><button id="startRoom" class="multi-join" hidden>START PRIVATE MATCH ↗</button><span id="roomInfo" class="room-info" aria-live="polite"></span></div></div>
+          <div class="live-arena" id="liveArena"><div class="live-arena-grid"></div><div class="live-arena-content"><span class="live-timer" id="liveTimer">—</span><strong id="liveArenaTitle">READY TO COMPETE?</strong><small id="liveArenaHint">JOIN A MATCH TO PLAY WITH OTHER PEOPLE</small><button id="liveClickButton" disabled>CLICK TO SCORE <span>↗</span></button></div></div>
+          <div class="live-result" id="liveResult" hidden></div>
+          <div class="multi-foot"><span id="multiFootnote">Live matches require at least two connected players.</span><span>SERVER-TIMED · VALIDATED INPUT</span></div>
+        </div>
+        <aside class="multi-side panel"><div class="multi-side-head"><div><span class="section-kicker">LIVE SCOREBOARD</span><h3>Current positions</h3></div><span class="live-count" id="liveCount">0 / 16</span></div><div id="liveStandings" class="live-standings"><div class="live-empty">Your match standings will appear here.</div></div><div class="live-legend"><span><i class="legend-you"></i> YOU</span><span><i class="legend-online"></i> CONNECTED</span></div></aside>
+      </div>
+      <p class="leader-disclaimer">Live matches run on this server. Redis enables shared in-memory scoreboards; PostgreSQL stores finalized results when configured. Without those services, this development build uses process memory.</p>
+    </section>
+
+    <section class="leader-section" id="leaderboard"><div class="leader-head"><div><span class="section-kicker">02 / THE SCOREBOARD</span><h2>Chase the <span class="accent">numbers.</span></h2></div><div class="leader-note"><span class="note-dot"></span> LOCAL PRACTICE RECORDS <span class="info" title="These are local demo records, not global verified rankings.">i</span></div></div>
+      <div class="leader-table"><div class="table-head"><span>RANK</span><span>PLAYER</span><span>BEST CPS</span><span>CLICKS</span><span>MODE</span></div><div id="leaderRows"><div class="empty-leader">Your completed rounds will appear here.</div></div></div>
+      <p class="leader-disclaimer">Practice records are stored in this browser only. Global and ranked leaderboards will be introduced with accounts and server-validated competition.</p>
+    </section>
+    <section class="bottom-cta"><div><span class="section-kicker">THE NEXT LEVEL IS YOURS</span><h2>READY TO <span class="accent">RUSH?</span></h2></div><button id="bottomPlay">START A ROUND <span>↗</span></button></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">C</span><span>CLICK<span class="accent">RUSH</span></span></a><span>TEST YOUR SPEED. BEAT YOUR BEST.</span><span>© 2026 CLICKRUSH <i>·</i> MVP 0.4.1</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+  <script src="/multiplayer.js"></script>
+  <script src="/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "clickrush-mvp",
+  "version": "0.5.7",
+  "private": true,
+  "description": "ClickRush competitive clicking game with persistent player accounts and live multiplayer",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1",
+    "redis": "^4.7.0",
+    "@socket.io/redis-adapter": "^8.3.0"
+  }
+}
